@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Omar & Mariam ❤️</title>
+
+<style>
+
+body{
+margin:0;
+font-family:'Segoe UI', sans-serif;
+overflow:hidden;
+text-align:center;
+color:white;
+background-color: black;
+transition:1s;
+}
+
+/* نجوم */
+.star{
+position:absolute;
+width:2px;
+height:2px;
+background:white;
+animation: twinkle 2s infinite alternate;
+}
+@keyframes twinkle{
+from{opacity:0.2;}
+to{opacity:1;}
+}
+
+/* شاشة القفل */
+#lock{
+position:absolute;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.85);
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+}
+
+input{
+padding:12px;
+border-radius:20px;
+border:none;
+margin:10px;
+width:230px;
+text-align:center;
+font-weight:bold;
+}
+
+button{
+padding:10px 20px;
+border-radius:20px;
+border:none;
+cursor:pointer;
+background:#ff4d6d;
+color:white;
+font-size:16px;
+font-weight:bold;
+}
+
+.glow{
+font-size:36px;
+animation: glow 2s infinite alternate;
+font-weight:bold;
+}
+
+@keyframes glow{
+from{text-shadow:0 0 10px #fff;}
+to{text-shadow:0 0 25px #ff4d6d;}
+}
+
+/* الظرف */
+.envelope{
+width:280px;
+height:180px;
+background:white;
+margin:150px auto;
+position:relative;
+border-radius:10px;
+cursor:pointer;
+transition:1s;
+}
+
+.flap{
+position:absolute;
+width:0;
+height:0;
+border-left:140px solid transparent;
+border-right:140px solid transparent;
+border-bottom:90px solid #ff4d6d;
+top:-90px;
+left:0;
+transition:1s;
+}
+
+.open .flap{
+transform:rotateX(180deg);
+}
+
+.letter{
+display:none;
+padding:20px;
+font-size:50px;
+max-width:90%;
+margin:auto;
+line-height:1.5;
+font-weight:bold;
+word-wrap: break-word;
+}
+
+.love{
+color:#ff66cc;
+text-shadow:0 0 15px #ff66cc;
+font-weight:bold;
+}
+
+.heart{
+position:absolute;
+color:#ff4d6d;
+animation: float 6s linear infinite;
+}
+@keyframes float{
+0%{transform:translateY(100vh);}
+100%{transform:translateY(-10vh);}
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- نجوم -->
+<script>
+for(let i=0;i<150;i++){
+let star=document.createElement("div");
+star.className="star";
+star.style.left=Math.random()*100+"vw";
+star.style.top=Math.random()*100+"vh";
+document.body.appendChild(star);
+}
+</script>
+
+<!-- شاشة الباسورد -->
+<div id="lock">
+<h2 class="glow">Omar & Mariam 💖</h2>
+<p>Enter Our Secret 🤍</p>
+<input type="password" id="pass" placeholder="كلمة السر">
+<button onclick="unlock()">Open</button>
+</div>
+
+<!-- الموسيقى -->
+<audio id="music" loop>
+<source src="https://s51.aconvert.com/convert/p3r68-cdx67/o8vbp-z37be.mp3" type="audio/mp3">
+</audio>
+
+<!-- المحتوى -->
+<div id="main" style="display:none;">
+
+<h1 class="glow">Omar & Mariam 🤍<br>To my favorite</h1>
+
+<div class="envelope" onclick="openLetter(this)">
+<div class="flap"></div>
+</div>
+
+<div class="letter" id="letter">
+<p>
+يا أجمل حاجة حصلتلي في الدنيا دي من أول يوم شوفتك فيه وأنا <span class="love">بحبك</span>  
+حبيتك من كل قلبي 😍♥️  
+
+<br><br>
+
+عيد حب واحنا ديما سوا ...  
+كل لحظة بقضيها معاكي بتبقى ذكرى محفورة في قلبي ومش هنساها أبداً  
+عارف إن الكلام مهما كان مش هيوصف إحساسي ناحيتك،  
+بس كل اللي عايز أقولهولك إن إنتي كل حاجة حلوة في حياتي...  
+إنتي السبب اللي بيخليني أمسي كل يوم مبتسم  
+وإنتي السبب اللي بيخليني أنام مرتاح  
+وأنا عارف إن فيه حد بيحبني زي ما أنا بحبه 🌚♥️  
+
+<br><br>
+
+🤍 تعالي نكمل مع بعض ونعيش كل لحظة سوا 🌍
+</p>
+
+<!-- تم إزالة عداد الأيام -->
+
+</div>
+</div>
+
+<script>
+
+function unlock(){
+if(document.getElementById("pass").value==="بحبك"){
+document.getElementById("lock").style.display="none";
+document.getElementById("main").style.display="block";
+const music=document.getElementById("music");
+music.currentTime=0;
+music.play();
+}else{
+alert("غلط يا قلبي 💔");
+}
+}
+
+function openLetter(e){
+e.classList.add("open");
+document.getElementById("letter").style.display="block";
+}
+
+/* تم إزالة كود التاريخ */
+
+function createHeart(){
+let heart=document.createElement("div");
+heart.className="heart";
+heart.innerHTML="❤";
+heart.style.left=Math.random()*100+"vw";
+heart.style.fontSize=(15+Math.random()*25)+"px";
+document.body.appendChild(heart);
+setTimeout(()=>heart.remove(),6000);
+}
+setInterval(createHeart,400);
+
+</script>
+
+</body>
+  </html>
